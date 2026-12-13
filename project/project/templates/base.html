@@ -1,0 +1,49 @@
+{% load static i18n wagtailcore_tags i18n_extras %}
+{% get_current_language as CURRENT_LANGUAGE %}
+{% get_current_language_bidi as CURRENT_LANGUAGE_BIDI %}
+
+<!DOCTYPE html>
+<html class="no-js" lang="{{ CURRENT_LANGUAGE }}" dir="{% if CURRENT_LANGUAGE_BIDI %}rtl{% else %}ltr{% endif %}">
+  <head>
+    <meta charset="UTF-8" />
+    <title>
+    {% block title %}{% if page %}{{ page.title }} | {% endif %}django-start-front{% endblock %}
+    </title>
+
+
+    <meta name="title" content="{% if page %}{{ page.title }} | {% endif %}django-start-front" />
+    <meta name="description" content="{% if page and page.search_description %}{{ page.search_description }}{% else %}Add your description here{% endif %}" />
+
+    <meta name="author" content="Sirius Interativa - www.sirius.com.br" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="origin" />
+
+{% if page %}    <meta name="keywords" content="{{ page.keywords }}" />{% endif %}
+    <meta property="og:title" content="{% if page %}{{ page.title }} | {% endif %}django-start-front" />
+    <meta property="og:description" content="{% if page and page.search_description %}{{ page.search_description }}{% else %}Add your description here{% endif %}" />
+    <meta property="og:site_name" content="django-start-front" />
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+    <meta property="og:locale" content="{{ CURRENT_LANGUAGE|to_locale_filter }}" />
+    <meta property="og:url" content="{% if page %}{% fullpageurl page %}{% else %}{{ request.build_absolute_uri }}{% endif %}" />
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.png' %}" />
+{% block og_extra_tags %}{% endblock %}
+
+    <meta property="twitter:card" content="summary_large_image" />
+
+{% if page %}    <link rel="canonical" href="{% fullpageurl page %}" />{% endif %}
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}" />
+
+    <!-- Google tag (gtag.js)
+    End Google Tag Manager -->
+
+    <link rel="stylesheet" type="text/css" href="{% static 'index.css' %}">
+  </head>
+
+  <body class="{% block body_class %}{% endblock %}">
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+
+    <script type="text/javascript" src="{% static 'index.js' %}" defer></script>
+  </body>
+</html>

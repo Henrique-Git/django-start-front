@@ -1,0 +1,38 @@
+[project]
+name = "django-start-front"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dj-database-url>=3.1.0,<3.2.0",
+    "django>=6.1,<6.2",
+    "python-decouple==3.8",
+    "wagtail>=7.4.0,<7.5.0",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.5.1",
+    "pytest-cov>=7.1.0",
+    "pytest-django>=4.12.0",
+    "ruff>=0.15.8",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "project.settings"
+pythonpath = ["project"]
+# The coverage gate lives in the pre-commit hook, not here: `--cov-fail-under`
+# in `addopts` would also fail a run of a single test file.
+addopts = "--cov"
+
+[tool.coverage.run]
+source = ["project"]
+omit = [
+    "*/manage.py",
+    "*/asgi.py",
+    "*/wsgi.py",
+]
+
+[tool.ruff]
+extend-exclude = ["**/migrations/"]

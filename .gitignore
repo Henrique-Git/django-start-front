@@ -1,0 +1,24 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+.env
+
+# Virtual environments
+.venv
+
+# SQLite databases
+*.sqlite3
+
+# Ruff cache
+.ruff_cache
+
+# Coverage
+.coverage
+htmlcov/
+
+.DS_Store
