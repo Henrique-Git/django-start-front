@@ -1,4 +1,4 @@
-{% load static i18n wagtailcore_tags i18n_extras %}
+{% load static i18n wagtailcore_tags i18n_extras django_vite %}
 {% get_current_language as CURRENT_LANGUAGE %}
 {% get_current_language_bidi as CURRENT_LANGUAGE_BIDI %}
 
@@ -36,14 +36,13 @@
     <!-- Google tag (gtag.js)
     End Google Tag Manager -->
 
-    <link rel="stylesheet" type="text/css" href="{% static 'index.css' %}">
+    {% vite_hmr_client %}
+    {% vite_asset 'src/main.ts' %}
   </head>
 
   <body class="{% block body_class %}{% endblock %}">
     <main class="content">
       {% block content %}{% endblock %}
     </main>
-
-    <script type="text/javascript" src="{% static 'index.js' %}" defer></script>
   </body>
 </html>

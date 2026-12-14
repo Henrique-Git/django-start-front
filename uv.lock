@@ -318,8 +318,10 @@ source = { virtual = "." }
 dependencies = [
     { name = "dj-database-url" },
     { name = "django" },
+    { name = "django-vite" },
     { name = "python-decouple" },
     { name = "wagtail" },
+    { name = "whitenoise" },
 ]
 
 [package.dev-dependencies]
@@ -334,8 +336,10 @@ dev = [
 requires-dist = [
     { name = "dj-database-url", specifier = ">=3.1.0,<3.2.0" },
     { name = "django", specifier = ">=6.1,<6.2" },
+    { name = "django-vite", specifier = ">=3.2,<3.3" },
     { name = "python-decouple", specifier = "==3.8" },
     { name = "wagtail", specifier = ">=7.4.0,<7.5.0" },
+    { name = "whitenoise", specifier = ">=6.9,<7" },
 ]
 
 [package.metadata.requires-dev]
@@ -395,6 +399,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/23/99/40621d8279c89cee6a06f4d3bd3e4850de29f920bfcde24bc98855464bba/django_treebeard-5.3.1.tar.gz", hash = "sha256:9c3828f5c3130c57fb5c34412ba8ac9b6cefffe98757a284feb02e55776d1d25", size = 313309, upload-time = "2026-08-19T04:29:07.672Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fd/1c/456d2ad36c10d7b5d3f5633b795ef6d5273f1084ad0d3ca8163857ace827/django_treebeard-5.3.1-py3-none-any.whl", hash = "sha256:0f93f55fcb8b4acb09b6cfc2e93a9451b33db1ff14a22e2563f5bb555fcb9c4b", size = 82087, upload-time = "2026-08-19T04:29:06.346Z" },
+]
+
+[[package]]
+name = "django-vite"
+version = "3.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/51/42/7c7a8b97f56468705bcd37cdd382b4d001c53890d04a9283ce2f151a01e6/django_vite-3.2.0.tar.gz", hash = "sha256:fdb96b3f4307466d1edd1c19a79cf7dbfabb1a7827c5cb2991d9a6aae528c9db", size = 23515, upload-time = "2026-09-14T12:09:44.277Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0a/0b/48e0b6c1c9c107da9039d0997e0ae283682da56ee2bee04eca1342f2c508/django_vite-3.2.0-py3-none-any.whl", hash = "sha256:0e3a6a36674b2a27d94d5ace469d871cab1c1da0d69067daca4f4ab4aa44cc04", size = 20244, upload-time = "2026-09-14T12:09:43.225Z" },
 ]
 
 [[package]]
@@ -907,6 +923,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/0f/a9/d65d754e97cdf3929f506bedd4eb8538d767bb67a61a5c17c9b835e371fd/wagtail-7.4.5.tar.gz", hash = "sha256:6d91d8027db915bd38a1bf58018cf7ae354436e8edec589f592159c2f431c269", size = 6842879, upload-time = "2026-12-07T18:49:15.77Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/42/b4/173ba33ded42e58badf0617ed74fd30a246ccab598bba558c318833d4057/wagtail-7.4.5-py3-none-any.whl", hash = "sha256:cd30acbebbc5ec16efb472d0ef8c87b9679bfec9e0a31fc7353e9b76e63b4d6d", size = 9467677, upload-time = "2026-12-07T18:49:10.112Z" },
+]
+
+[[package]]
+name = "whitenoise"
+version = "6.12.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/cb/2a/55b3f3a4ec326cd077c1c3defeee656b9298372a69229134d930151acd01/whitenoise-6.12.0.tar.gz", hash = "sha256:f723ebb76a112e98816ff80fcea0a6c9b8ecde835f8ddda25df7a30a3c2db6ad", size = 26841, upload-time = "2026-02-27T00:05:42.028Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/db/eb/d5583a11486211f3ebd4b385545ae787f32363d453c19fffd81106c9c138/whitenoise-6.12.0-py3-none-any.whl", hash = "sha256:fc5e8c572e33ebf24795b47b6a7da8da3c00cff2349f5b04c02f28d0cc5a3cc2", size = 20302, upload-time = "2026-02-27T00:05:40.086Z" },
 ]
 
 [[package]]

@@ -1,0 +1,9 @@
+@use "./components/variables" as *;
+@use "./components/mixins" as *;
+
+:root {
+  background: $color-background;
+  font-family: $font-family-base;
+  font-size: convert(16);
+  color: $color-text;
+}
