@@ -14,6 +14,13 @@ wheels/
 # Node
 node_modules/
 
+# Vite build output (django STATICFILES_DIRS)
+project/project/static/
+
+# Django collectstatic output (STATIC_ROOT)
+project/static/**
+!project/static/.gitignore
+
 # SQLite databases
 *.sqlite3
 

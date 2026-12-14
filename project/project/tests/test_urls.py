@@ -1,4 +1,6 @@
 import importlib
+import json
+from pathlib import Path
 
 import pytest
 from django.contrib.staticfiles import finders
@@ -15,11 +17,18 @@ def _reload_urls_with_debug(settings):
 
 
 def test_static_files():
-    assert finders.find("index.css") is not None
+    manifest_path = finders.find("manifest.json")
+    assert manifest_path is not None
+
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    entry = manifest["src/main.ts"]
+    assert finders.find(entry["file"]) is not None
+    for css_file in entry.get("css", []):
+        assert finders.find(css_file) is not None
 
 
 def test_static_url():
-    assert static("index.css") == "/static/index.css"
+    assert static("manifest.json") == "/static/manifest.json"
 
 
 @pytest.mark.django_db
@@ -28,9 +37,9 @@ def test_static_urls(client, settings, tmp_path):
     _reload_urls_with_debug(settings)
 
     settings.STATIC_ROOT.mkdir(parents=True, exist_ok=True)
-    (settings.STATIC_ROOT / "index.css").write_text("test", encoding="utf-8")
+    (settings.STATIC_ROOT / "manifest.json").write_text("{}", encoding="utf-8")
 
-    response = client.get("/static/index.css")
+    response = client.get("/static/manifest.json")
     assert response.status_code == 200
     response.close()
 
