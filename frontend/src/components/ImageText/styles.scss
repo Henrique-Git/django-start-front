@@ -1,0 +1,20 @@
+.image-text {
+    display: flex;
+    flex-direction: row;
+    gap: 60px;
+
+    .image {
+        width: 80%;
+
+        img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+    }
+
+    .text {
+        width: 50%;
+        color: yellow;
+    }
+}
