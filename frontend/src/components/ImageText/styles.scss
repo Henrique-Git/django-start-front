@@ -1,7 +1,7 @@
 .image-text {
     display: flex;
     flex-direction: row;
-    gap: 60px;
+    gap: 50px;
 
     .image {
         width: 80%;
@@ -15,6 +15,6 @@
 
     .text {
         width: 50%;
-        color: yellow;
+        color: green;
     }
 }
